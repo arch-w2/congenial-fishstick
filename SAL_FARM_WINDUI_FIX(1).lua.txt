@@ -1,0 +1,344 @@
+local element = game
+
+local val = element.GetService(element, "Players")
+game:GetService("ReplicatedStorage")
+
+game:GetService("RunService")
+
+game:GetService("TweenService")
+
+game:GetService("Debris")
+
+local windUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()
+
+local window = windUI:CreateWindow({
+  Title = "TOM AND JERRY AUTO FARM", Icon = "rbxassetid://84695946415761", Author = "TOM LUA", Folder = "tomandjerry", Size = (UDim2.fromOffset(420, 480)), Theme = "Dark", Transparent = true, Resizable = true, Minimized = false, KeyCode = Enum.KeyCode.G, })
+
+window:Tag({ Title = "val.5.0", Color = (Color3.fromHex("#ff3366")), Radius = 12 })
+window:EditOpenButton({ Enabled = false })
+
+-- Boton SAL FARM: abre la ventana WindUI original
+local Players = game:GetService("Players")
+local CoreGui = game:GetService("CoreGui")
+local parentGui = (gethui and gethui()) or CoreGui
+
+local oldButtonGui = parentGui:FindFirstChild("SalFarmButtonUI")
+if oldButtonGui then
+    oldButtonGui:Destroy()
+end
+
+local buttonGui = Instance.new("ScreenGui")
+buttonGui.Name = "SalFarmButtonUI"
+buttonGui.ResetOnSpawn = false
+buttonGui.Parent = parentGui
+
+local salFarmButton = Instance.new("TextButton")
+salFarmButton.Name = "SalFarmBtn"
+salFarmButton.AnchorPoint = Vector2.new(0, 1)
+salFarmButton.Size = UDim2.fromOffset(145, 32)
+salFarmButton.Position = UDim2.new(0, 15, 1, -15)
+salFarmButton.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+salFarmButton.BorderSizePixel = 0
+salFarmButton.Text = "SAL FARM"
+salFarmButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+salFarmButton.Font = Enum.Font.RobotoMono
+salFarmButton.TextSize = 17
+salFarmButton.AutoButtonColor = true
+salFarmButton.Parent = buttonGui
+
+local salFarmCorner = Instance.new("UICorner")
+salFarmCorner.CornerRadius = UDim.new(0, 6)
+salFarmCorner.Parent = salFarmButton
+
+local salFarmStroke = Instance.new("UIStroke")
+salFarmStroke.Color = Color3.fromRGB(50, 50, 50)
+salFarmStroke.Thickness = 1.2
+salFarmStroke.Parent = salFarmButton
+
+salFarmButton.MouseButton1Click:Connect(function()
+    window:Toggle()
+end)
+
+local localPlayer = val.LocalPlayer
+local character = localPlayer.Character
+local wait = character
+
+if not character then
+
+  wait = localPlayer.CharacterAdded:Wait()
+end
+
+local humanoid = wait:WaitForChild("Humanoid")
+local humanoidRootPart = wait:WaitForChild("HumanoidRootPart")
+
+local function iterate(val2, val3)
+
+  local findFirstChild = workspace:FindFirstChild(val2)
+
+  if not findFirstChild then
+    return nil
+  else
+    local val4 = nil
+    local val5 = val3 or 20
+
+    for key, value in pairs(findFirstChild:GetDescendants()) do
+      local basePart = value:IsA("BasePart")
+
+      if basePart or value:IsA("Model") then
+        local model = value:IsA("Model")
+
+        local basePart2 = model and value:FindFirstChildWhichIsA("BasePart") or value
+
+        if basePart2 and basePart2.Position then
+          local magnitude = (basePart2.Position - humanoidRootPart.Position).Magnitude
+
+          if magnitude < val5 then
+            val5 = magnitude
+            val4 = basePart2
+          end
+        end
+      end
+    end
+
+    return val4
+  end
+end
+
+local function waitLoop(val6)
+
+  local val7 = not val6 or not humanoidRootPart
+
+  if val7 then
+    return false
+  else
+    local position = val6.Position
+    humanoid:MoveTo(position)
+    local val8 = (tick()) + 5
+
+    while (tick()) < val8 do
+      if (humanoidRootPart.Position - position).Magnitude < 5 then
+        return true
+      else
+        task.wait(0.1)
+      end
+    end
+
+    return false
+  end
+end
+
+local function helper(val9)
+  local clickDetector
+
+  if not val9 then
+    return false
+  else
+    local proximityPrompt = val9:FindFirstChildOfClass("ProximityPrompt")
+
+    if proximityPrompt then
+      if fireproximityprompt then
+        fireproximityprompt(proximityPrompt)
+        return true
+      else
+        ::L12537230::
+        clickDetector = val9:FindFirstChildOfClass("ClickDetector")
+
+        if clickDetector then
+          if fireclickdetector then
+            fireclickdetector(clickDetector)
+            return true
+          else
+            ::L1715189::
+            return false
+          end
+        else
+          return false
+        end
+      end
+    else
+      goto L12537230
+    end
+  end
+end
+
+local autoFishing = false
+local autoJanitor = false
+local val10
+
+local function helper2()
+  while val10 do
+    local val11 = iterate("Boxes", 20)
+
+    if val11 then
+      waitLoop(val11)
+      helper(val11)
+    end
+
+    task.wait(0.5)
+  end
+
+  return
+end
+
+local function helper3()
+  while autoJanitor do
+    local val12 = iterate("Trash", 20)
+
+    if val12 then
+      waitLoop(val12)
+      helper(val12)
+    end
+
+    task.wait(0.5)
+  end
+
+  return
+end
+
+local autoCooker = false
+
+local function helper4()
+  while autoFishing do
+    local val13 = iterate("Water", 20)
+
+    if val13 then
+      waitLoop(val13)
+      helper(val13)
+    end
+
+    task.wait(0.5)
+  end
+
+  return
+end
+
+val10 = false
+
+local function helper5()
+  while autoCooker do
+    local val14 = iterate("Kitchen", 20)
+
+    if val14 then
+      waitLoop(val14)
+      helper(val14)
+    end
+
+    task.wait(0.5)
+  end
+
+  return
+end
+
+local autoFarmTab = window:Tab({
+  Title = "Auto Farm", Icon = "solar:hammer-bold", IconColor = (Color3.fromHex("#ff3366")), Border = true, })
+
+local tareasAutomatizadasSection = autoFarmTab:Section({ Title = "Tareas Automatizadas" })
+
+tareasAutomatizadasSection:Toggle({
+  Title = "Auto Pesca (Fishing)", Desc = "Automatiza la recolecciÃ³n de peces", Flag = "AutoFishing", Callback = function(value2)
+    autoFishing = value2
+
+    if value2 then
+      task.spawn(helper4)
+    end
+
+    return
+  end, })
+
+autoFarmTab:Space()
+
+tareasAutomatizadasSection:Toggle({
+  Title = "Auto Limpieza (Janitor)", Desc = "Recoge basura o limpia el Ã¡rea automÃ¡ticamente", Flag = "AutoJanitor", Callback = function(value3)
+    autoJanitor = value3
+
+    if value3 then
+      task.spawn(helper3)
+    end
+
+    return
+  end, })
+
+autoFarmTab:Space()
+
+tareasAutomatizadasSection:Toggle({
+  Title = "Auto Cocinero (Cooker)", Desc = "Cocina alimentos de forma automÃ¡tica", Flag = "AutoCooker", Callback = function(value4)
+    autoCooker = value4
+
+    if value4 then
+      task.spawn(helper5)
+    end
+
+    return
+  end, })
+
+autoFarmTab:Space()
+
+tareasAutomatizadasSection:Toggle({
+  Title = "Auto Box", Desc = "InteractÃºa o farmea cajas automÃ¡ticamente", Flag = "AutoBox", Callback = function(value5)
+    val10 = value5
+
+    if value5 then
+      task.spawn(helper2)
+    end
+
+    return
+  end, })
+
+local playerTab = window:Tab({
+  Title = "Player", Icon = "solar:user-bold", IconColor = (Color3.fromHex("#305dff")), Border = true, })
+
+local section = playerTab:Section({ Title = "ProtecciÃ³n y Jugador" })
+
+section:Toggle({
+  Title = "Anti Kill", Desc = "Previene que te maten o te hagan daÃ±o", Flag = "AntiKill", Callback = function(value6)
+
+    print("Anti Kill:", value6 and "ACTIVADO" or "DESACTIVADO")
+    return
+  end, })
+
+playerTab:Space()
+
+section:Toggle({
+  Title = "Anti Ragdoll", Desc = "Previene el efecto de muÃ±eco de trapo al caer", Flag = "AntiRagdoll", Callback = function(value7)
+
+    print("Anti Ragdoll:", value7 and "ACTIVADO" or "DESACTIVADO")
+    return
+  end, })
+
+playerTab:Space()
+
+section:Button({
+  Title = "", Icon = "solar:question-circle-bold", Desc = "Tercera acciÃ³n oculta", Callback = function()
+    print("Tercer botÃ³n sin tÃ­tulo ejecutado")
+    return
+  end, })
+
+local configTab = window:Tab({
+  Title = "Config", Icon = "solar:settings-bold", IconColor = (Color3.fromHex("#83889E")), Border = true, })
+
+local section2 = configTab:Section({ Title = "AdministraciÃ³n de Settings" })
+
+section2:Button({
+  Title = "Guardar Settings", Icon = "solar:diskette-bold", Color = (Color3.fromHex("#10C550")), Callback = function()
+    print("Guardando configuraciÃ³n...")
+
+    windUI:Notify({
+      Title = "ConfiguraciÃ³n", Content = "Settings guardados exitosamente", Icon = "check", Duration = 3, })
+
+    return
+  end, })
+
+configTab:Space()
+
+section2:Button({
+  Title = "Delete Settings", Icon = "solar:trash-bin-trash-bold", Color = (Color3.fromHex("#EF4F1D")), Callback = function()
+    print("Eliminando configuraciÃ³n...")
+
+    windUI:Notify({
+      Title = "ConfiguraciÃ³n", Content = "Settings eliminados correctamente", Icon = "trash", Duration = 3, })
+
+    return
+  end, })
+
+-- Inicia oculta; el boton SAL FARM la muestra/oculta.
+window:Close()
